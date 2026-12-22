@@ -1,4 +1,4 @@
-# Quality checklist — numbers collected from all fifteen repos
+# Quality checklist — numbers collected from all sixteen repos
 
 Use as a pre-delivery gate. Source in brackets.
 
@@ -24,6 +24,9 @@ Use as a pre-delivery gate. Source in brackets.
 - [ ] Sibling stagger 1–3 f with uneven gaps, tails overlapping; overshoot on < 1 in 8 moves and late (peak t ≈ 0.7) *(motionmaxxing)*
 - [ ] No run of > 3 frozen frames outside a designed breath (0.6–1.5 s, one living thing on it); end hold ≤ 1.4 s *(motionmaxxing look.py G2/G3)*
 - [ ] No page chrome: no corner labels, counters, kicker-over-headline, letter-typed headlines *(motionmaxxing G5)*
+- [ ] Already on screen → starts from zero speed (`settle`); only things entering start fast (`approach`); landing tail ≥ 4 f *(cinetic)*
+- [ ] Position and size animate through `transform`, never `left`/`top`/`fontSize`; zooms change by a constant ratio per frame *(cinetic)*
+- [ ] Every frame of every transition viewed at readable size, cut from the final file (`frames.mjs joins --file`) *(cinetic)*
 
 ## Text & captions
 - [ ] Vertical: 3–4 words / ≤ 20 chars per cue; horizontal 6–8 words / ≤ 42 chars *(OpenMontage)*
@@ -49,6 +52,7 @@ Use as a pre-delivery gate. Source in brackets.
 - [ ] Mix survives mono (phone speaker); SFX kept out of the voice band *(real-sfx)*
 - [ ] A bed "at the edge of hearing": ≈ −54 dBFS median, never louder than ~−44 dBFS *(real-sfx bed.py blind ladder)*
 - [ ] First sound within 0.5 s; no dead air after the last sound *(earshot launch profile)*
+- [ ] SFX peak about +3…+9 dB over the bed; the main hit ≤ +12 dB, after a 6–18 f breath in the music *(cinetic, measured on launch films)*
 - [ ] Narration take scanned: no unintended long silence, sudden volume jumps, clipping, empty or NaN samples *(VoiceStudio Check audio)*
 - [ ] Pauses carry room tone, not digital zero; limiter only above −1 dBFS, leveler works per phrase, not per syllable *(VoiceStudio)*
 - [ ] Every voice model used on a monetised video has a commercial-use licence (no CC-BY-NC weights) *(VoiceStudio model inventory)*
@@ -66,4 +70,5 @@ Use as a pre-delivery gate. Source in brackets.
 - [ ] Re-transcribe the final mix: ≥ 80 % script words, last word matches *(OpenMontage, lemo asr_check)*
 - [ ] blackdetect + ebur128 on the master *(lemo DIRECTOR)*
 - [ ] Contact sheet of the whole video + per-frame strips of each transition *(ClaudeAnimationBase, kit/tools/contact-sheet.mjs)*
+- [ ] `frames.mjs motion` and `tempo.py` run on the final: every dead stop and quiet run is either planned or fixed *(cinetic)*
 - [ ] "Done means watched" — watch it once end to end *(hypit)*

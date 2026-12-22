@@ -33,6 +33,7 @@
 13. **mlx-audio** — the library our Kokoro narration already runs on; adds TTS word timestamps, forced alignment, VAD.
 14. **chatterbox** — expressive cloning TTS with delivery controls; benchmark only (watermarked, no preset voices).
 15. **motionmaxxing** — measured motion numbers, 12 eases, cut anatomy and render gates (sound/imagegen side skipped).
+16. **cinetic** — same engine as ours (Remotion 4): velocity-continuous curves, scene turns, motion/pace checks on any mp4 (launch-film style and Mixkit sounds skipped).
 
 ## Sound repos (9–11)
 
@@ -60,17 +61,17 @@
 | **Synthesis?** | Voice is TTS by design (our narration already is: Kokoro); no SFX synthesis | TTS by design (Kokoro = our narrator); music generation available but off-limits | TTS by design; Perth watermark on every output |
 | **Best single takeaway** | Room-tone pause fill + WhisperX ±10–30 ms word alignment | Kokoro `start_ts`/`end_ts`: word times straight from the TTS | `exaggeration` ↔ `cfg_weight` pacing trade-off; watermark detector for QA |
 
-## Motion repo (15)
+## Motion repos (15–16)
 
-| | motionmaxxing |
-|---|---|
-| **Author** | Tejas Makwana |
-| **License** | Apache-2.0 (bundled GSAP: GreenSock Standard licence; three.js MIT) |
-| **Render engine** | HTML + headless Chrome (CDP) + ffmpeg |
-| **Language** | JS (Node 22) + Python (stdlib) |
-| **Fully free / local?** | ✅ core; ElevenLabs sound and Codex imagegen paid/optional |
-| **Agent skill included** | SKILL.md + 13 references + taste layer |
-| **Motion** | ⭐⭐⭐ 4,288 measured moves, 12 fitted eases, stagger/overshoot stats |
-| **Transitions** | ⭐⭐⭐ cut anatomy, carried-object match cuts, effect-becomes-scene |
-| **QA / self-review** | ⭐⭐⭐ look.py (G0/G2/G3), lint.mjs (G5), blind review page |
-| **Best single takeaway** | Land decelerates (softLand ~12 f), leave accelerates (accelExit ~13 f); move, don't fade |
+| | motionmaxxing | cinetic |
+|---|---|---|
+| **Author** | Tejas Makwana | Leon Lin (Leonxlnx) |
+| **License** | Apache-2.0 (bundled GSAP: GreenSock Standard licence; three.js MIT) | MIT (Remotion: own licence; logos: trademarks) |
+| **Render engine** | HTML + headless Chrome (CDP) + ffmpeg | v2: **Remotion 4**; v3 Studio: any renderer, Python compositing tools |
+| **Language** | JS (Node 22) + Python (stdlib) | TypeScript/React + Node 22; Python 3.10+ (NumPy, optional OpenCV/Skia) |
+| **Fully free / local?** | ✅ core; ElevenLabs sound and Codex imagegen paid/optional | ✅ no API keys; fetches sounds, music, logos |
+| **Agent skill included** | SKILL.md + 13 references + taste layer | Two skills (`cinetic`, `cinetic-studio`) + Claude Code / Codex plugins |
+| **Motion** | ⭐⭐⭐ 4,288 measured moves, 12 fitted eases, stagger/overshoot stats | ⭐⭐⭐ half-life curves, chained moves without speed jumps, log-space zoom |
+| **Transitions** | ⭐⭐⭐ cut anatomy, carried-object match cuts, effect-becomes-scene | ⭐⭐⭐ 23 Remotion turn components, 8 compositing effects |
+| **QA / self-review** | ⭐⭐⭐ look.py (G0/G2/G3), lint.mjs (G5), blind review page | ⭐⭐⭐ `motion`, `check`, `joins`, tempo.py, review.py |
+| **Best single takeaway** | Land decelerates (softLand ~12 f), leave accelerates (accelExit ~13 f); move, don't fade | `settle` from rest, `approach` only when entering; check every frame of each join |

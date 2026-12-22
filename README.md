@@ -1,6 +1,6 @@
 # Claude Video Pro Max
 
-**A curated, annotated collection of fifteen open-source repos for raising AI-made video quality (picture and sound) — plus a small kit of ready-to-use Remotion pieces distilled from them.**
+**A curated, annotated collection of sixteen open-source repos for raising AI-made video quality (picture and sound) — plus a small kit of ready-to-use Remotion pieces distilled from them.**
 
 Built while upgrading a production pipeline of vertical history shorts (Remotion 4 + hand-written SVG art + local Kokoro narration, no paid APIs, no AI images). Every repo here was cloned, read and judged for that kind of pipeline: what it is, how to run it, which techniques actually move quality, what is free vs paid, and what its license lets you do.
 
@@ -10,7 +10,7 @@ git clone https://github.com/Eelvanpsd/Claude-Video-Pro-Max.git   # everything i
 
 ---
 
-## The fifteen repos
+## The sixteen repos
 
 | # | Repo | What it is | License | Free/local | Verdict | Deep dive |
 |---|---|---|---|---|---|---|
@@ -29,17 +29,18 @@ git clone https://github.com/Eelvanpsd/Claude-Video-Pro-Max.git   # everything i
 | 13 | [Blaizzy/mlx-audio](https://github.com/Blaizzy/mlx-audio) | Apple-Silicon audio library: ~30 TTS (incl. **Kokoro, our narrator runtime**), ~30 STT, forced aligner, Silero VAD, speech enhancement, OpenAI-compatible server | MIT (models: own licences) | ✅ | ✅ Adopt (already in use; upgrade + word timings) | [docs](docs/repos/13-mlx-audio.md) |
 | 14 | [resemble-ai/chatterbox](https://github.com/resemble-ai/chatterbox) | Open TTS family: Turbo 350M, Nano 110M, Multilingual V3 (23 langs incl. Turkish); zero-shot cloning, `exaggeration`/`cfg_weight` delivery controls, Perth watermark on every file | MIT (code) | ✅ | 💡 Benchmark only; ❌ not a narrator swap | [docs](docs/repos/14-chatterbox.md) |
 | 15 | [Tejashmakwana/motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) | Motion-design agent skill built on 53 measured pro moments: 4,288 moves, 12 fitted eases, cut anatomy, render gates (look.py, page-chrome lint) | Apache-2.0 (bundled GSAP: own non-OSS licence) | ✅ core (ElevenLabs/imagegen paid) | ✅ Adopt numbers, eases & gates | [docs](docs/repos/15-motionmaxxing.md) |
+| 16 | [Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic) | Launch-film skills for coding agents: a Remotion 4 motion kit (velocity-continuous curves, searchable library with 23 scene turns, render checks) + a renderer-independent directing skill with Python review tools | MIT (Remotion: own licence) | ✅ | ✅ Adopt curves, joins & checks; ❌ skip house style and Mixkit SFX | [docs](docs/repos/16-cinetic.md) |
 
 Each repo is included **in full** under [`repos/`](repos) — a copy of the commit that was reviewed, with its own license intact. Upstream URLs and commits: [`repos/SOURCES.md`](repos/SOURCES.md).
 
 ## What's in here
 
 ```
-repos/                    15 vendored repos (original code, original licenses) + SOURCES.md
-docs/repos/01…15-*.md     per-repo deep dive: architecture, run commands, techniques with file paths, free vs paid, what to adopt
+repos/                    16 vendored repos (original code, original licenses) + SOURCES.md
+docs/repos/01…16-*.md     per-repo deep dive: architecture, run commands, techniques with file paths, free vs paid, what to adopt
 docs/COMPARISON.md        side-by-side matrix: license, engine, transitions, motion, captions, audio, QA
 docs/ROADMAP.md           ideas ranked by quality gain per hour, with status
-docs/QUALITY-CHECKLIST.md pre-delivery gate: every concrete number from all fifteen repos in one list
+docs/QUALITY-CHECKLIST.md pre-delivery gate: every concrete number from all sixteen repos in one list
 kit/                      MIT, standalone Remotion pieces + QA tool built from the ideas
 ```
 
@@ -84,6 +85,7 @@ node kit/tools/contact-sheet.mjs out/video.mp4 --strip 12:12.8  # every frame of
 13. **Pauses are room tone, not digital silence**: fill sentence gaps with the take's own noise floor *(VoiceStudio)*.
 14. **Take word times from the TTS itself**: Kokoro's predicted durations give exact per-word timestamps; Whisper only cross-checks *(mlx-audio)*.
 15. **Land decelerates, leave accelerates**: entries ease-out ~12 frames, exits ease-in into the cut; move, don't fade; nothing grows from zero *(motionmaxxing)*.
+16. **Never start at full speed from rest, never stop dead**: `settle` for what is already on screen, `approach` for what enters, and carry speed through chained moves *(cinetic)*.
 
 ## Licensing
 
@@ -95,6 +97,7 @@ node kit/tools/contact-sheet.mjs out/video.mp4 --strip 12:12.8  # every frame of
 - **mlx-audio** code is MIT; each model keeps its own licence (Kokoro-82M: Apache-2.0). Check the card of any other model before publishing its output.
 - **chatterbox** code is MIT; every generated file carries Resemble's Perth watermark, and it clones from a reference clip (consent required).
 - **motionmaxxing** is Apache-2.0, but its bundled `gsap.min.js` is under GreenSock's own non-open-source licence — not copied into the kit. Its showcase `.mp4`s are not vendored.
+- **cinetic** is MIT, but it runs on Remotion (free up to 3-person companies), its bundled logos are their owners' trademarks, and the sounds and music it links to keep their own terms (Mixkit is not CC0).
 - **hypit**: own-organisation use is fine; no multi-tenant SaaS or commercial redistribution; keep its name/logo in its CLI and reports.
 - Everything else in this repo (`docs/`, `kit/`, this README) is **MIT** — see [`LICENSE`](LICENSE).
 
@@ -102,4 +105,4 @@ node kit/tools/contact-sheet.mjs out/video.mp4 --strip 12:12.8  # every frame of
 
 ### Türkçe özet
 
-Video kalitesini (görüntü ve ses) yükseltmek için incelenen 15 açık kaynak repo: hepsinin tam içeriği `repos/` altında (kaynak ve commit listesi `repos/SOURCES.md`). Her biri için `docs/repos/` içinde detaylı analiz var (ne işe yarar, nasıl çalıştırılır, hangi teknikler kaliteyi artırır, ücretsiz mi ücretli mi, lisansı neye izin verir). `kit/` klasöründe bu repolardan çıkarılan, doğrudan kullanılabilir Remotion parçaları (çizgi titremesi, yırtık kâğıt geçişi, tarih "slam" efekti) ve ffmpeg kontrol aracı var. 9–11 ses tarafı: Openverse (CC0 ses efekti bulma), earshot (ajan için "kulak": ses tanıma, gerçek/sentetik kontrolü, senkron ölçümü) ve real-sfx (gerçek SFX'i doğru kareye, doğru seviyede yerleştirme). 12: VoiceStudio — yerel ses stüdyosu (çok sayıda TTS/ASR motoru, `[pause]` işaretleri, duraklamaları oda sesiyle doldurma, WhisperX ile ±10–30 ms kelime zamanlaması). Varsayılan OmniVoice ağırlıkları ticari olmayan lisanslı (CC-BY-NC), bu yüzden para kazanılan videolarda anlatım için kullanılmaz; fikirleri alınır. 13: mlx-audio — anlatıcı sesimiz Kokoro zaten bu kütüphaneyle çalışıyor (`.venv-tts`); güncelleme, Kokoro'nun kendi kelime zaman damgaları, script'e zorunlu hizalama (Qwen3-ForcedAligner) ve Silero VAD ile duraklama ölçümü öneriliyor. 14: Chatterbox — Resemble AI'ın açık TTS modelleri (Türkçe dahil 23 dil, duygu/tempo kontrolü); her çıktıya filigran koyuyor ve hazır sesi yok (referans klipten klonluyor), bu yüzden anlatıcı değişikliği değil, sadece karşılaştırma adayı. 15: motionmaxxing — 53 profesyonel hareket anından ölçülmüş zamanlama ve 12 easing eğrisi, kesme anatomisi ve render kontrol kapıları (look.py, sayfa süsü lint'i); sayılar, eğriler ve kontroller alınır, ücretli ElevenLabs sesi ve AI görsel üretimi alınmaz. `docs/ROADMAP.md` sıradaki iyileştirmeleri, `docs/QUALITY-CHECKLIST.md` yayın öncesi kontrol listesini içeriyor.
+Video kalitesini (görüntü ve ses) yükseltmek için incelenen 16 açık kaynak repo: hepsinin tam içeriği `repos/` altında (kaynak ve commit listesi `repos/SOURCES.md`). Her biri için `docs/repos/` içinde detaylı analiz var (ne işe yarar, nasıl çalıştırılır, hangi teknikler kaliteyi artırır, ücretsiz mi ücretli mi, lisansı neye izin verir). `kit/` klasöründe bu repolardan çıkarılan, doğrudan kullanılabilir Remotion parçaları (çizgi titremesi, yırtık kâğıt geçişi, tarih "slam" efekti) ve ffmpeg kontrol aracı var. 9–11 ses tarafı: Openverse (CC0 ses efekti bulma), earshot (ajan için "kulak": ses tanıma, gerçek/sentetik kontrolü, senkron ölçümü) ve real-sfx (gerçek SFX'i doğru kareye, doğru seviyede yerleştirme). 12: VoiceStudio — yerel ses stüdyosu (çok sayıda TTS/ASR motoru, `[pause]` işaretleri, duraklamaları oda sesiyle doldurma, WhisperX ile ±10–30 ms kelime zamanlaması). Varsayılan OmniVoice ağırlıkları ticari olmayan lisanslı (CC-BY-NC), bu yüzden para kazanılan videolarda anlatım için kullanılmaz; fikirleri alınır. 13: mlx-audio — anlatıcı sesimiz Kokoro zaten bu kütüphaneyle çalışıyor (`.venv-tts`); güncelleme, Kokoro'nun kendi kelime zaman damgaları, script'e zorunlu hizalama (Qwen3-ForcedAligner) ve Silero VAD ile duraklama ölçümü öneriliyor. 14: Chatterbox — Resemble AI'ın açık TTS modelleri (Türkçe dahil 23 dil, duygu/tempo kontrolü); her çıktıya filigran koyuyor ve hazır sesi yok (referans klipten klonluyor), bu yüzden anlatıcı değişikliği değil, sadece karşılaştırma adayı. 15: motionmaxxing — 53 profesyonel hareket anından ölçülmüş zamanlama ve 12 easing eğrisi, kesme anatomisi ve render kontrol kapıları (look.py, sayfa süsü lint'i); sayılar, eğriler ve kontroller alınır, ücretli ElevenLabs sesi ve AI görsel üretimi alınmaz. 16: cinetic — bizimle aynı motoru (Remotion 4) kullanan hareket kiti ve yönetmenlik skill'i; hız sürekliliği olan eğriler (`approach`, `settle`, `chain`), 23 sahne geçişi ve kurulum istemeden bitmiş mp4 üzerinde çalışan kontroller (`frames.mjs motion`, `tempo.py`) alınır; SaaS tanıtım filmi stili ve CC0 olmayan Mixkit sesleri alınmaz. `docs/ROADMAP.md` sıradaki iyileştirmeleri, `docs/QUALITY-CHECKLIST.md` yayın öncesi kontrol listesini içeriyor.

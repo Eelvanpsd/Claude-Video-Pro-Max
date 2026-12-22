@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "cinetic",
+  "owner": {
+    "name": "Leonxlnx",
+    "url": "https://github.com/Leonxlnx"
+  },
+  "description": "Motion design for coding agents.",
+  "plugins": [
+    {
+      "name": "cinetic",
+      "source": "./",
+      "description": "Make launch films, product updates and visual explainers with a coding agent. Includes Cinetic Studio for original motion design, music, sound effects and review, plus the Cinetic 2 Remotion kit for existing projects."
+    }
+  ]
+}

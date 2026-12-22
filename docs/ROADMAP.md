@@ -46,3 +46,9 @@ Status: ✅ shipped in [`kit/`](../kit) · 🔜 next · 💡 later.
 | 39 | Labels/dates pop 2–5 f before their spoken word (captions stay on the word) | Picture leads, voice confirms | S | motionmaxxing `sync.mjs` | 💡 |
 | 40 | Cut anatomy on torn-paper wipes: outgoing scene accelerates into the tear, incoming already moving; handoff table per boundary | Seamless continuous scenes | M | motionmaxxing `transitions.md` | 💡 |
 | 41 | Blind A/B page for the v2 vs v3 decision, next to likes | Real-eye verdict | S | motionmaxxing `blind_review.py` | 💡 |
+| 42 | **Port cinetic's velocity-continuous helpers** (`approach`, `settle`, `chain`, `follow`, `logMix`, `live`) into `kit/remotion/eases.ts` with #37 | No dead stops or jerky starts | S | cinetic `motion.ts` | 🔜 |
+| 43 | **`frames.mjs motion` + `tempo.py` on every final mp4** (pops, dead stops, quiet passages, with frame numbers) | Finds weak seconds in about 3 s | S | cinetic | 🔜 |
+| 44 | **Join images from the final file**: `frames.mjs joins --file` on every torn-paper wipe | Catches slivers and one-frame pops | S | cinetic `frames.mjs` | 🔜 |
+| 45 | Test `StepTear` (paper torn in held steps) and `VelocityCut` as extra transitions | Variety in the paper style | M | cinetic `library/turns` | 💡 |
+| 46 | Compare music beds at matched loudness against the same picture | Better bed choice | S | cinetic `listen.py` | 💡 |
+| 47 | Replace `left`/`top`/`fontSize` animation with transforms | No pixel stepping on slow moves | S | cinetic `entrances.md` | 💡 |
