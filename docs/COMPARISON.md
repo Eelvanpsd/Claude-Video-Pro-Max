@@ -25,15 +25,14 @@
 5. **OpenMontage** — QA thresholds and production checklists (ideas only, AGPL).
 6. **onetake** — motion blur and measured QA (ideas only, non-commercial).
 7. **gbro-collage-broll** — paid core; workflow ideas only.
-8. **reels-sistemi** (MIT, not in the matrix — small skill) — hook rules, post package, mouth envelope; engine skipped.
-9. **openverse** — CC0 sound-effect sourcing through the public API (step before any SFX work).
-10. **earshot** — measured listening: realness, match, sync timeline, sound sheet (synthesis side skipped).
-11. **real-sfx** — placement, level and verification rules for real library SFX (library mode only).
-12. **VoiceStudio** — voice-side ideas (room-tone pauses, forced word alignment, signal checks); default engine non-commercial.
-13. **mlx-audio** — the library our Kokoro narration already runs on; adds TTS word timestamps, forced alignment, VAD.
-14. **chatterbox** — expressive cloning TTS with delivery controls; benchmark only (watermarked, no preset voices).
-15. **motionmaxxing** — measured motion numbers, 12 eases, cut anatomy and render gates (sound/imagegen side skipped).
-16. **cinetic** — same engine as ours (Remotion 4): velocity-continuous curves, scene turns, motion/pace checks on any mp4 (launch-film style and Mixkit sounds skipped).
+8. **openverse** — CC0 sound-effect sourcing through the public API (step before any SFX work).
+9. **earshot** — measured listening: realness, match, sync timeline, sound sheet (synthesis side skipped).
+10. **real-sfx** — placement, level and verification rules for real library SFX (library mode only).
+11. **VoiceStudio** — voice-side ideas (room-tone pauses, forced word alignment, signal checks); default engine non-commercial.
+12. **mlx-audio** — the library our Kokoro narration already runs on; adds TTS word timestamps, forced alignment, VAD.
+13. **chatterbox** — expressive cloning TTS with delivery controls; benchmark only (watermarked, no preset voices).
+14. **motionmaxxing** — measured motion numbers, 12 eases, cut anatomy and render gates (sound/imagegen side skipped).
+15. **cinetic** — same engine as ours (Remotion 4): velocity-continuous curves, scene turns, motion/pace checks on any mp4 (launch-film style and Mixkit sounds skipped).
 
 ## Sound repos (9–11)
 

@@ -1,4 +1,4 @@
-# Quality checklist — numbers collected from all sixteen repos
+# Quality checklist — numbers collected from all fifteen repos
 
 Use as a pre-delivery gate. Source in brackets.
 

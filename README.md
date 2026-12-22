@@ -1,6 +1,6 @@
 # Claude Video Pro Max
 
-**A curated, annotated collection of sixteen open-source repos for raising AI-made video quality (picture and sound) — plus a small kit of ready-to-use Remotion pieces distilled from them.**
+**A curated, annotated collection of fifteen open-source repos for raising AI-made video quality (picture and sound) — plus a small kit of ready-to-use Remotion pieces distilled from them.**
 
 Built while upgrading a production pipeline of vertical history shorts (Remotion 4 + hand-written SVG art + local Kokoro narration, no paid APIs, no AI images). Every repo here was cloned, read and judged for that kind of pipeline: what it is, how to run it, which techniques actually move quality, what is free vs paid, and what its license lets you do.
 
@@ -10,7 +10,7 @@ git clone https://github.com/Eelvanpsd/Claude-Video-Pro-Max.git   # everything i
 
 ---
 
-## The sixteen repos
+## The fifteen repos
 
 | # | Repo | What it is | License | Free/local | Verdict | Deep dive |
 |---|---|---|---|---|---|---|
@@ -21,7 +21,6 @@ git clone https://github.com/Eelvanpsd/Claude-Video-Pro-Max.git   # everything i
 | 5 | [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) | 43 code-made film styles, director/technique guides, mastering, ASR checks | MIT | ✅ | ✅ Adopt (best fit) | [docs](docs/repos/05-lemo-opuscar.md) |
 | 6 | [hypit-ai/hypit](https://github.com/hypit-ai/hypit) | Agent video language: timing anchored to words, caption craft, labelled review grids | Modified Apache 2.0 | ✅ core | ✅ Adopt ideas | [docs](docs/repos/06-hypit.md) |
 | 7 | [calesthio/OpenMontage](https://github.com/calesthio/OpenMontage) | Agentic production system: 13 pipelines, stage-director skills, post-render self-review | AGPLv3 | ✅ core | 💡 Ideas & thresholds | [docs](docs/repos/07-OpenMontage.md) |
-| 8 | [yapaytu/reels-sistemi](https://github.com/yapaytu/reels-sistemi) | Small Turkish Reels skill: hook rules, word-anchored HTML scenes, mouth envelope, post caption/first comment | MIT | ✅ (voice aside) | 💡 Ideas only | [docs](docs/repos/08-reels-sistemi.md) |
 | 9 | [WordPress/openverse](https://github.com/WordPress/openverse) | Search engine + public API for openly licensed media; CC0 sound-effect sourcing with attribution metadata | MIT (media: own CC licences) | ✅ hosted API | ✅ Adopt (SFX sourcing) | [docs](docs/repos/09-openverse.md) |
 | 10 | [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) | "Ears for coding agents": describe/match/rank sounds, realness check, sync timeline, sound sheet, launch-film scorecard, MCP | MIT | ✅ CPU, local models | ✅ Adopt ears, ❌ skip forge (synthesis) | [docs](docs/repos/10-earshot.md) |
 | 11 | [Clipwing/skills › real-sfx](https://github.com/Clipwing/skills/tree/main/skills/real-sfx) | Skill that places real library SFX on exact frames: audible-start placement, voice-safe mix, tonal fit, mono check, critique | MIT scripts (uisfx sounds CC0) | ✅ | ✅ Adopt ideas (library mode only) | [docs](docs/repos/11-real-sfx.md) |
@@ -36,11 +35,11 @@ Each repo is included **in full** under [`repos/`](repos) — a copy of the comm
 ## What's in here
 
 ```
-repos/                    16 vendored repos (original code, original licenses) + SOURCES.md
+repos/                    15 vendored repos (original code, original licenses) + SOURCES.md
 docs/repos/01…16-*.md     per-repo deep dive: architecture, run commands, techniques with file paths, free vs paid, what to adopt
 docs/COMPARISON.md        side-by-side matrix: license, engine, transitions, motion, captions, audio, QA
 docs/ROADMAP.md           ideas ranked by quality gain per hour, with status
-docs/QUALITY-CHECKLIST.md pre-delivery gate: every concrete number from all sixteen repos in one list
+docs/QUALITY-CHECKLIST.md pre-delivery gate: every concrete number from all fifteen repos in one list
 kit/                      MIT, standalone Remotion pieces + QA tool built from the ideas
 ```
 
@@ -105,4 +104,4 @@ node kit/tools/contact-sheet.mjs out/video.mp4 --strip 12:12.8  # every frame of
 
 ### Türkçe özet
 
-Video kalitesini (görüntü ve ses) yükseltmek için incelenen 16 açık kaynak repo: hepsinin tam içeriği `repos/` altında (kaynak ve commit listesi `repos/SOURCES.md`). Her biri için `docs/repos/` içinde detaylı analiz var (ne işe yarar, nasıl çalıştırılır, hangi teknikler kaliteyi artırır, ücretsiz mi ücretli mi, lisansı neye izin verir). `kit/` klasöründe bu repolardan çıkarılan, doğrudan kullanılabilir Remotion parçaları (çizgi titremesi, yırtık kâğıt geçişi, tarih "slam" efekti) ve ffmpeg kontrol aracı var. 9–11 ses tarafı: Openverse (CC0 ses efekti bulma), earshot (ajan için "kulak": ses tanıma, gerçek/sentetik kontrolü, senkron ölçümü) ve real-sfx (gerçek SFX'i doğru kareye, doğru seviyede yerleştirme). 12: VoiceStudio — yerel ses stüdyosu (çok sayıda TTS/ASR motoru, `[pause]` işaretleri, duraklamaları oda sesiyle doldurma, WhisperX ile ±10–30 ms kelime zamanlaması). Varsayılan OmniVoice ağırlıkları ticari olmayan lisanslı (CC-BY-NC), bu yüzden para kazanılan videolarda anlatım için kullanılmaz; fikirleri alınır. 13: mlx-audio — anlatıcı sesimiz Kokoro zaten bu kütüphaneyle çalışıyor (`.venv-tts`); güncelleme, Kokoro'nun kendi kelime zaman damgaları, script'e zorunlu hizalama (Qwen3-ForcedAligner) ve Silero VAD ile duraklama ölçümü öneriliyor. 14: Chatterbox — Resemble AI'ın açık TTS modelleri (Türkçe dahil 23 dil, duygu/tempo kontrolü); her çıktıya filigran koyuyor ve hazır sesi yok (referans klipten klonluyor), bu yüzden anlatıcı değişikliği değil, sadece karşılaştırma adayı. 15: motionmaxxing — 53 profesyonel hareket anından ölçülmüş zamanlama ve 12 easing eğrisi, kesme anatomisi ve render kontrol kapıları (look.py, sayfa süsü lint'i); sayılar, eğriler ve kontroller alınır, ücretli ElevenLabs sesi ve AI görsel üretimi alınmaz. 16: cinetic — bizimle aynı motoru (Remotion 4) kullanan hareket kiti ve yönetmenlik skill'i; hız sürekliliği olan eğriler (`approach`, `settle`, `chain`), 23 sahne geçişi ve kurulum istemeden bitmiş mp4 üzerinde çalışan kontroller (`frames.mjs motion`, `tempo.py`) alınır; SaaS tanıtım filmi stili ve CC0 olmayan Mixkit sesleri alınmaz. `docs/ROADMAP.md` sıradaki iyileştirmeleri, `docs/QUALITY-CHECKLIST.md` yayın öncesi kontrol listesini içeriyor.
+Video kalitesini (görüntü ve ses) yükseltmek için incelenen 15 açık kaynak repo: hepsinin tam içeriği `repos/` altında (kaynak ve commit listesi `repos/SOURCES.md`). Her biri için `docs/repos/` içinde detaylı analiz var (ne işe yarar, nasıl çalıştırılır, hangi teknikler kaliteyi artırır, ücretsiz mi ücretli mi, lisansı neye izin verir). `kit/` klasöründe bu repolardan çıkarılan, doğrudan kullanılabilir Remotion parçaları (çizgi titremesi, yırtık kâğıt geçişi, tarih "slam" efekti) ve ffmpeg kontrol aracı var. 9–11 ses tarafı: Openverse (CC0 ses efekti bulma), earshot (ajan için "kulak": ses tanıma, gerçek/sentetik kontrolü, senkron ölçümü) ve real-sfx (gerçek SFX'i doğru kareye, doğru seviyede yerleştirme). 12: VoiceStudio — yerel ses stüdyosu (çok sayıda TTS/ASR motoru, `[pause]` işaretleri, duraklamaları oda sesiyle doldurma, WhisperX ile ±10–30 ms kelime zamanlaması). Varsayılan OmniVoice ağırlıkları ticari olmayan lisanslı (CC-BY-NC), bu yüzden para kazanılan videolarda anlatım için kullanılmaz; fikirleri alınır. 13: mlx-audio — anlatıcı sesimiz Kokoro zaten bu kütüphaneyle çalışıyor (`.venv-tts`); güncelleme, Kokoro'nun kendi kelime zaman damgaları, script'e zorunlu hizalama (Qwen3-ForcedAligner) ve Silero VAD ile duraklama ölçümü öneriliyor. 14: Chatterbox — Resemble AI'ın açık TTS modelleri (Türkçe dahil 23 dil, duygu/tempo kontrolü); her çıktıya filigran koyuyor ve hazır sesi yok (referans klipten klonluyor), bu yüzden anlatıcı değişikliği değil, sadece karşılaştırma adayı. 15: motionmaxxing — 53 profesyonel hareket anından ölçülmüş zamanlama ve 12 easing eğrisi, kesme anatomisi ve render kontrol kapıları (look.py, sayfa süsü lint'i); sayılar, eğriler ve kontroller alınır, ücretli ElevenLabs sesi ve AI görsel üretimi alınmaz. 16: cinetic — bizimle aynı motoru (Remotion 4) kullanan hareket kiti ve yönetmenlik skill'i; hız sürekliliği olan eğriler (`approach`, `settle`, `chain`), 23 sahne geçişi ve kurulum istemeden bitmiş mp4 üzerinde çalışan kontroller (`frames.mjs motion`, `tempo.py`) alınır; SaaS tanıtım filmi stili ve CC0 olmayan Mixkit sesleri alınmaz. `docs/ROADMAP.md` sıradaki iyileştirmeleri, `docs/QUALITY-CHECKLIST.md` yayın öncesi kontrol listesini içeriyor.
